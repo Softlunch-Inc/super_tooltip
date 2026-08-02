@@ -2,6 +2,7 @@
 
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:super_tooltip/src/utils.dart';
 
@@ -557,7 +558,7 @@ class _SuperTooltipState extends State<SuperTooltip>
     // Calculate the target position relative to the global coordinate system.
     final target = renderBox.localToGlobal(
       size.center(Offset.zero),
-      ancestor: overlay,
+      ancestor: kIsWeb ? overlay : null,
     );
     final animation = CurvedAnimation(
       parent: _animationController,
