@@ -555,7 +555,10 @@ class _SuperTooltipState extends State<SuperTooltip>
     final size = renderBox.size;
 
     // Calculate the target position relative to the global coordinate system.
-    final target = renderBox.localToGlobal(size.center(Offset.zero));
+    final target = renderBox.localToGlobal(
+      size.center(Offset.zero),
+      ancestor: overlay,
+    );
     final animation = CurvedAnimation(
       parent: _animationController,
       curve: Curves.fastOutSlowIn,
